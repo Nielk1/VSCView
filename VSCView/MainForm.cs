@@ -679,6 +679,7 @@ namespace VSCView
         private void MainForm_FormClosed(object sender, FormClosedEventArgs e)
         {
             ttimer?.Change(Timeout.Infinite, Timeout.Infinite);
+            DeviceManager.Shutdown();
             ControllerMemoHack?.ToList()?.ForEach(dr =>
             {
                 dr.Value.Item1.DeInitalize();
